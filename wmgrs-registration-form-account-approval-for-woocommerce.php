@@ -1,18 +1,18 @@
 <?php
 /**
- * Plugin Name: WMGRs Registration Form & Account Approval for WooCommerce
- * Plugin URI: https://woomanagers.com/extensions/b2b-registration-approval-for-woocommerce/
+ * Plugin Name: B2BM Registration Form & Account Approval for WooCommerce
+ * Plugin URI: https://b2bmanagers.com/extensions/b2b-registration-approval-for-woocommerce/
  * Description: A WooCommerce registration form with custom fields (company, tax number, file uploads) and manual account approval. New customers can't log in until you approve them and assign their role — ideal for B2B and wholesale stores.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 4.0
- * WC tested up to: 11.1
- * Author: WooManagers (WMGRs)
- * Author URI: https://woomanagers.com/
+ * WC tested up to: 11.2
+ * Author: B2B Managers
+ * Author URI: https://b2bmanagers.com/
  * License: GPL-2.0+
- * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: wmgrs-registration-form-account-approval-for-woocommerce
  * Domain Path: /languages/
  */
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WMREG_VERSION' ) ) {
-	define( 'WMREG_VERSION', '1.0.0' );
+	define( 'WMREG_VERSION', '1.0.1' );
 }
 
 if ( ! defined( 'WMREG_URL' ) ) {
@@ -37,6 +37,7 @@ if ( ! defined( 'WMREG_PLUGIN_DIR' ) ) {
 add_action( 'before_woocommerce_init', function () {
 	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
 	}
 } );
 
@@ -45,9 +46,15 @@ add_action( 'plugins_loaded', function () {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		add_action( 'admin_notices', function () {
 			echo '<div class="notice notice-error"><p>';
-			esc_html_e( 'WMGRs Registration Form & Account Approval for WooCommerce requires WooCommerce to be installed and active.', 'wmgrs-registration-form-account-approval-for-woocommerce' );
+			esc_html_e( 'B2BM Registration Form & Account Approval for WooCommerce requires WooCommerce to be installed and active.', 'wmgrs-registration-form-account-approval-for-woocommerce' );
 			echo '</p></div>';
 		} );
+		return;
+	}
+
+	// B2B Registration Pro ships the same features and reads the same
+	// settings. Stand down while it is active so nothing runs twice.
+	if ( defined( 'WMREG_PRO_VERSION' ) ) {
 		return;
 	}
 
@@ -73,7 +80,7 @@ register_activation_hook( __FILE__, function () {
 	add_role( 'wmreg_pending', __( 'Pending Approval (B2B)', 'wmgrs-registration-form-account-approval-for-woocommerce' ), array() );
 
 	// A wholesale role you can assign on approval and target with the
-	// Woo Managers pricing plugins. Same capability as "Customer".
+	// B2B Managers pricing plugins. Same capability as "Customer".
 	add_role( 'wholesale_customer', __( 'Wholesale Customer', 'wmgrs-registration-form-account-approval-for-woocommerce' ), array( 'read' => true ) );
 
 	// Registration page.

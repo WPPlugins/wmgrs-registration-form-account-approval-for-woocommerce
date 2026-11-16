@@ -284,7 +284,7 @@ class WMREG_Admin {
 								<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $settings['approved_role'], $key ); ?>><?php echo esc_html( $label ); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<p class="description"><?php esc_html_e( 'Only customer-level roles are listed — roles that can edit content or manage the shop are never assignable. The plugin adds a "Wholesale Customer" role you can target with the Woo Managers pricing plugins.', 'wmgrs-registration-form-account-approval-for-woocommerce' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Only customer-level roles are listed — roles that can edit content or manage the shop are never assignable. The plugin adds a "Wholesale Customer" role you can target with the B2B Managers pricing plugins.', 'wmgrs-registration-form-account-approval-for-woocommerce' ); ?></p>
 					</td>
 				</tr>
 				<tr>

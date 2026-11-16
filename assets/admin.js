@@ -1,5 +1,5 @@
 /**
- * WMGRs B2B Registration & Approval for WooCommerce — registration fields.
+ * B2BM B2B Registration & Approval for WooCommerce — registration fields.
  *
  * Adds and removes custom field rows, cloning the <template> the page renders.
  */

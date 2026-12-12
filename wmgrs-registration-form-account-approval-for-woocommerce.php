@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: B2BM Registration Form & Account Approval for WooCommerce
+ * Plugin Name: Registration Form & Account Approval for WooCommerce by B2B Managers
  * Plugin URI: https://b2bmanagers.com/extensions/b2b-registration-approval-for-woocommerce/
  * Description: A WooCommerce registration form with custom fields (company, tax number, file uploads) and manual account approval. New customers can't log in until you approve them and assign their role — ideal for B2B and wholesale stores.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 5.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WMREG_VERSION' ) ) {
-	define( 'WMREG_VERSION', '1.0.1' );
+	define( 'WMREG_VERSION', '1.0.2' );
 }
 
 if ( ! defined( 'WMREG_URL' ) ) {
@@ -46,7 +46,7 @@ add_action( 'plugins_loaded', function () {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		add_action( 'admin_notices', function () {
 			echo '<div class="notice notice-error"><p>';
-			esc_html_e( 'B2BM Registration Form & Account Approval for WooCommerce requires WooCommerce to be installed and active.', 'wmgrs-registration-form-account-approval-for-woocommerce' );
+			esc_html_e( 'Registration Form & Account Approval for WooCommerce requires WooCommerce to be installed and active.', 'wmgrs-registration-form-account-approval-for-woocommerce' );
 			echo '</p></div>';
 		} );
 		return;

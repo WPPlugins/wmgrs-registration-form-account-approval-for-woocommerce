@@ -1,18 +1,18 @@
-=== B2BM Registration Form & Account Approval for WooCommerce ===
+=== Registration Form & Account Approval for WooCommerce by B2B Managers ===
 Contributors: woomanagers
-Tags: registration form, user approval, custom registration fields, b2b, wholesale
+Tags: registration form, user approval, custom registration fields, b2b registration, wholesale registration
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce registration form with custom fields and file uploads, plus manual account approval before new customers can log in.
+WooCommerce registration form with custom fields and file uploads, plus user approval: B2B and wholesale customers wait for manual account approval.
 
 == Description ==
 
-**[B2BM Registration Form & Account Approval for WooCommerce](https://b2bmanagers.com/extensions/b2b-registration-approval-for-woocommerce/)**, by B2B Managers, gives your store a **registration form with your own custom fields** and an **approval queue for every new account**. New customers cannot log in until you approve them, and approval gives them the role you choose, such as Wholesale Customer.
+**A WooCommerce registration form with custom fields, and user approval for every new account.** [Registration Form & Account Approval for WooCommerce](https://b2bmanagers.com/extensions/b2b-registration-approval-for-woocommerce/), by B2B Managers, gives your store a **registration form with your own custom fields** and an **approval queue for every new account**. New customers cannot log in until you approve them, and approval gives them the role you choose, such as Wholesale Customer.
 
 A standard WooCommerce store lets anyone create an account and start buying straight away. That is fine for retail, but it is a problem for wholesale and B2B suppliers. Trade prices end up visible to anyone who registers, competitors can sign up and browse your catalogue, and you have no company name, VAT number or trade licence on file until after the first order. Store owners end up checking applicants by email and changing user roles by hand.
 
@@ -99,12 +99,16 @@ Documentation, setup guides and the full B2B Managers extension catalogue are on
 
 == Installation ==
 
-1. In your WordPress admin go to **Plugins → Add New**, search for "B2BM Registration Form", then install and activate it. WooCommerce must be active.
+1. In your WordPress admin go to **Plugins → Add New**, search for "Registration Form & Account Approval for WooCommerce", then install and activate it. WooCommerce must be active.
 2. A "B2B Registration" page containing the `[wmreg_registration]` shortcode is created automatically. Add it to your menu, or move the shortcode to any other page.
 3. Go to **WooCommerce → B2B Registration → Registration Fields** to add or remove fields.
 4. Go to **Settings** to choose the role given on approval and the email address that receives new-registration alerts.
 
 == Frequently Asked Questions ==
+
+= How do I create a wholesale or B2B registration form in WooCommerce? =
+
+Activate the plugin and it creates a "B2B Registration" page with the form. Under WooCommerce → B2B Registration → Registration Fields, add the business details you want, such as company name, VAT or tax number, business type and a trade licence upload. With manual approval on, each wholesale application waits in your approval queue, and approved customers get the Wholesale Customer role.
 
 = How do I add custom fields to the WooCommerce registration form? =
 
@@ -183,6 +187,11 @@ Deleting the plugin removes its settings, field definitions and the stored regis
 
 == Changelog ==
 
+= 1.0.2 =
+* Tweak: the plugin is now called "Registration Form & Account Approval for WooCommerce by B2B Managers". Your fields, settings and customer accounts are unchanged.
+* Tweak: updated plugin description, tags and FAQ.
+* No functional changes.
+
 = 1.0.1 =
 * Brand: WooManagers is now B2B Managers. The plugin is now called "B2BM Registration Form & Account Approval for WooCommerce", and the author name and links point to b2bmanagers.com. Your fields, settings and customer accounts are unchanged.
 * Tweak: uninstalling keeps your fields and settings while B2B Registration Pro or the B2B Managers Suite is installed, because they share them.
@@ -193,6 +202,9 @@ Deleting the plugin removes its settings, field definitions and the stored regis
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Name change only: the plugin is now called "Registration Form & Account Approval for WooCommerce by B2B Managers". No functional changes.
 
 = 1.0.1 =
 Rebrand to B2B Managers and WooCommerce 11.2 compatibility. Your fields, settings and customer accounts are unchanged.
